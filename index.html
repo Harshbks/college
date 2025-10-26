@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollEdge - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Add icons library for navigation -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F172A; /* slate-900 */
+            color: #E2E8F0; /* slate-200 */
+        }
+        .text-gradient {
+            background-image: linear-gradient(to right, #60A5FA, #3B82F6); /* blue-400 to blue-600 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        .bg-card {
+            background-color: #1E293B; /* slate-800 */
+        }
+        .bg-sidebar {
+            background-color: #1E293B; /* slate-800 */
+        }
+        .bg-header {
+            background-color: rgba(15, 23, 42, 0.8); /* slate-900 with opacity */
+            backdrop-filter: blur(10px);
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Custom class for active nav item */
+        .nav-active {
+            background-color: #3B82F6; /* blue-600 */
+            color: #FFFFFF; /* white */
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            color: #CBD5E1; /* slate-300 */
+            cursor: pointer;
+        }
+        .nav-item:hover {
+            background-color: #334155; /* slate-700 */
+            color: #FFFFFF; /* white */
+        }
+        .nav-item ion-icon {
+            font-size: 1.25rem;
+            margin-right: 0.75rem;
+        }
+        /* [NEW] Style for active filter button */
+        .filter-active {
+            background-color: #3B82F6; /* blue-600 */
+            color: #FFFFFF; /* white */
+        }
+    </style>
+</head>
+<body class="h-full antialiased">
+
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="bg-sidebar w-64 flex-shrink-0 flex-col fixed inset-y-0 z-50
+                                transform -translate-x-full md:translate-x-0
+                                transition-transform duration-300 ease-in-out
+                                border-r border-slate-700 flex">
+            
+            <!-- Logo -->
+            <div class="flex items-center justify-center h-20 border-b border-slate-700 flex-shrink-0">
+                <a href="#" class="text-3xl font-bold text-gradient">CollEdge</a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto no-scrollbar">
+                <a class="nav-item nav-active" data-page="dashboard">
+                    <ion-icon name="grid-outline"></ion-icon>
+                    Dashboard
+                </a>
+                <a class="nav-item" data-page="events">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    Events
+                </a>
+                <a class="nav-item" data-page="complaints">
+                    <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+                    Complaints
+                </a>
+                <a class="nav-item" data-page="academics">
+                    <ion-icon name="school-outline"></ion-icon>
+                    Academics
+                </a>
+                <a class="nav-item" data-page="clubs">
+                    <ion-icon name="people-outline"></ion-icon>
+                    Clubs
+                </a>
+                <a class="nav-item" data-page="marketplace">
+                    <ion-icon name="storefront-outline"></ion-icon>
+                    Marketplace
+                </a>
+                <a class="nav-item" data-page="feedback">
+                    <ion-icon name="pulse-outline"></ion-icon>
+                    Feedback
+                </a>
+            </nav>
+
+            <!-- User Profile (Bottom) -->
+            <div id="sidebar-profile-button" data-page="profile" class="px-4 py-4 border-t border-slate-700 flex-shrink-0 cursor-pointer hover:bg-slate-700 transition-colors">
+                <div class="flex items-center">
+                    <img class="h-10 w-10 rounded-full object-cover" src="https://placehold.co/100x100/3B82F6/FFFFFF?text=S" alt="User Avatar" onerror="this.src='https://placehold.co/100x100/3B82F6/FFFFFF?text=S'">
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-white">S. Sharma</p>
+                        <p class="text-xs text-slate-400">View Profile</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col md:pl-64">
+            
+            <!-- Header (Mobile + Main) -->
+            <header class="bg-header sticky top-0 z-40 w-full border-b border-slate-700 md:hidden">
+                <div class="flex justify-between items-center h-16 px-4">
+                    <!-- Mobile Menu Button -->
+                    <button type="button" id="mobile-menu-button" class="p-2 rounded-md text-slate-400 hover:text-white hover:bg-slate-700">
+                        <span class="sr-only">Open main menu</span>
+                        <ion-icon name="menu-outline" class="h-6 w-6"></ion-icon>
+                    </button>
+                    
+                    <a href="#" class="text-2xl font-bold text-gradient">CollEdge</a>
+
+                    <!-- Mobile Profile Icon -->
+                    <img id="mobile-profile-button" data-page="profile" class="h-8 w-8 rounded-full object-cover cursor-pointer" src="https://placehold.co/100x100/3B82F6/FFFFFF?text=S" alt="User Avatar" onerror="this.src='https://placehold.co/100x100/3B82F6/FFFFFF?text=S'">
+                </div>
+            </header>
+
+            <!-- Overlay for mobile sidebar -->
+            <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden md:hidden"></div>
+
+            <!-- Page Content -->
+            <main class="flex-1 overflow-y-auto no-scrollbar p-6 md:p-10">
+                
+                <!-- Page: Dashboard (Smart Feed) -->
+                <div id="page-dashboard" class="page-content">
+                    <h1 class="text-3xl font-bold text-white">Your Smart Feed</h1>
+                    <p class="mt-2 text-slate-400">Notices, events, and alerts, personalized for you.</p>
+                    
+                    <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Main Feed Column -->
+                        <div class="lg:col-span-2 space-y-6">
+                            
+                            <!-- Card: AI Summary (Slide 5) -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg border-l-4 border-blue-500">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-lg font-semibold text-white">AI-Powered Summary</h3>
+                                    <span class="text-xs text-blue-400 font-medium">ACADEMIC</span>
+                                </div>
+                                <p class="text-sm text-slate-400 mt-1">From: Registrar's Office (Notice_Final_Exams.pdf)</p>
+                                <p class="mt-4 text-slate-200">
+                                    Here's a quick summary of the 3-page notice:
+                                </p>
+                                <ul class="mt-3 space-y-2 list-disc list-inside text-slate-300">
+                                    <li>Final semester exams are scheduled from *Dec 1st to Dec 15th*.</li>
+                                    <li>Exam admit cards must be collected from your department office by *Nov 25th*.</li>
+                                    <li>No student will be allowed entry without an admit card and college ID.</li>
+                                </ul>
+                                <button class="mt-4 text-sm font-medium text-blue-400 hover:text-blue-300">View Original PDF</button>
+                            </div>
+
+                            <!-- Card: Event (Slide 6) -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-lg font-semibold text-white">Upcoming Event: Hackathon</h3>
+                                    <span class="text-xs text-purple-400 font-medium">CLUB</span>
+                                </div>
+                                <p class="text-sm text-slate-400 mt-1">Posted by: Tech Club</p>
+                                <p class="mt-4 text-slate-300">
+                                    Join "HackVerse 3.0", our annual 24-hour hackathon. Prizes worth ₹50,000!
+                                    <br>
+                                    *Date:* Nov 10th, 9:00 AM | *Venue:* Main Auditorium
+                                </p>
+                                <div class="mt-4 flex flex-col space-y-3 sm:flex-row sm:space-y-0 sm:space-x-3">
+                                    <button class="w-full sm:w-auto bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700 register-button" data-event-name="Hackathon">Register Now</button>
+                                    <button class="w-full sm:w-auto bg-slate-700 text-slate-200 text-sm font-medium py-2 px-4 rounded-lg hover:bg-slate-600">Add to Calendar</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Card: Complaint Update (Slide 7) -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg">
+                                <h3 class="text-lg font-semibold text-white">Complaint Status Update</h3>
+                                <p class="text-sm text-slate-400 mt-1">Ticket #C-1024 (Hostel WiFi)</p>
+                                <div class="mt-4 flex items-center">
+                                    <span class="text-sm font-medium text-yellow-400">IN PROGRESS</span>
+                                    <div class="flex-1 h-1 bg-slate-700 mx-4 rounded">
+                                        <div class="h-1 bg-yellow-400 rounded" style="width: 66%;"></div>
+                                    </div>
+                                    <span class="text-sm text-slate-400">Resolved</span>
+                                </div>
+                                <p class="mt-3 text-sm text-slate-300">*Update:* "Our technical team has identified the issue with the 3rd-floor router and expects to resolve it by 5:00 PM today."</p>
+                            </div>
+
+                        </div>
+                        
+                        <!-- Right Sidebar Column -->
+                        <div class="lg:col-span-1 space-y-6">
+                            
+                            <!-- Card: Attendance Alert (Slide 5) -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg">
+                                <h3 class="text-lg font-semibold text-white">Academic Insights</h3>
+                                <p class="mt-4 text-base text-slate-300">Your attendance in *Data Structures (CS-301)* is at *76%*.</p>
+                                <div class="w-full bg-slate-700 rounded-full h-2.5 mt-2">
+                                    <div class="bg-red-500 h-2.5 rounded-full" style="width: 76%"></div>
+                                </div>
+                                <p class="mt-2 text-sm font-medium text-red-400">
+                                    *Predictive Alert:* If you miss 2 more classes, your attendance will drop below 75%.
+                                </p>
+                            </div>
+
+                            <!-- Card: Quick Actions -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg">
+                                <h3 class="text-lg font-semibold text-white">Quick Actions</h3>
+                                <div class="mt-4 space-y-3">
+                                    <button class="w-full text-left nav-item bg-slate-700 hover:bg-blue-600" data-page="complaints">
+                                        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+                                        Report an Issue
+                                    </button>
+                                    <button class="w-full text-left nav-item bg-slate-700 hover:bg-blue-600" data-page="marketplace">
+                                        <ion-icon name="storefront-outline"></ion-icon>
+                                        Browse Marketplace
+                                    </button>
+                                    <button class="w-full text-left nav-item bg-slate-700 hover:bg-blue-600" data-page="events">
+                                        <ion-icon name="calendar-outline"></ion-icon>
+                                        See All Events
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div> <!-- End Page: Dashboard -->
+
+                <!-- Page: Events -->
+                <div id="page-events" class="page-content hidden">
+                    <h1 class="text-3xl font-bold text-white">Events (Slide 6)</h1>
+                    <p class="mt-2 text-slate-400">Full event calendar, filters, and RSVP management.</p>
+                    
+                    <!-- Event Filters -->
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <button class="bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-full">All</button>
+                        <button class="bg-slate-700 text-slate-200 text-sm font-medium py-2 px-4 rounded-full hover:bg-slate-600">Academic</button>
+                        <button class="bg-slate-700 text-slate-200 text-sm font-medium py-2 px-4 rounded-full hover:bg-slate-600">Cultural</button>
+                        <button class="bg-slate-700 text-slate-200 text-sm font-medium py-2 px-4 rounded-full hover:bg-slate-600">Club</button>
+                        <button class="bg-slate-700 text-slate-200 text-sm font-medium py-2 px-4 rounded-full hover:bg-slate-600">Placement</button>
+                    </div>
+
+                    <!-- Event Grid -->
+                    <div class="mt-8">
+                        <h2 class="text-2xl font-bold text-white">Upcoming Events</h2>
+                        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            
+                            <!-- Event Card 1: KIIT Fest -->
+                            <div class="bg-card rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://placehold.co/600x400/3B82F6/FFFFFF?text=KIIT+Fest" alt="KIIT Fest" class="w-full h-40 object-cover" onerror="this.src='https://placehold.co/600x400/3B82F6/FFFFFF?text=KIIT+Fest'">
+                                <div class="p-6">
+                                    <div class="flex justify-between items-center">
+                                        <h3 class="text-lg font-semibold text-white">KIIT Fest</h3>
+                                        <span class="text-xs text-green-400 font-medium">CULTURAL</span>
+                                    </div>
+                                    <p class="text-sm text-slate-400 mt-1">Organized by: All Societies</p>
+                                    <p class="mt-3 text-slate-300">
+                                        The annual techno-cultural fest. Join us for 3 days of code, culture, and fun!
+                                    </p>
+                                    <p class="text-sm text-slate-400 mt-2">*Date:* Nov 15th - Nov 17th</p>
+                                    <div class="mt-4 flex space-x-3">
+                                        <button class="w-full bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700 register-button" data-event-name="KIIT Fest">Register Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Event Card 2: Cipher Quest -->
+                            <div class="bg-card rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://placehold.co/600x400/4F46E5/FFFFFF?text=Cipher+Quest" alt="Cipher Quest" class="w-full h-40 object-cover" onerror="this.src='https://placehold.co/600x400/4F46E5/FFFFFF?text=Cipher+Quest'">
+                                <div class="p-6">
+                                    <div class="flex justify-between items-center">
+                                        <h3 class="text-lg font-semibold text-white">Cipher Quest</h3>
+                                        <span class="text-xs text-purple-400 font-medium">CLUB</span>
+                                    </div>
+                                    <p class="text-sm text-slate-400 mt-1">Organized by: Coding Ninjas</p>
+                                    <p class="mt-3 text-slate-300">
+                                        A 3-hour competitive programming contest. Test your DSA skills!
+                                    </p>
+                                    <p class="text-sm text-slate-400 mt-2">*Date:* Nov 20th, 6:00 PM</p>
+                                    <div class="mt-4 flex space-x-3">
+                                        <button class="w-full bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700 register-button" data-event-name="Cipher Quest">Register Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Event Card 3: Guest Lecture -->
+                            <div class="bg-card rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://placehold.co/600x400/10B981/FFFFFF?text=AI+Workshop" alt="AI Workshop" class="w-full h-40 object-cover" onerror="this.src='https://placehold.co/600x400/10B981/FFFFFF?text=AI+Workshop'">
+                                <div class="p-6">
+                                    <div class="flex justify-between items-center">
+                                        <h3 class="text-lg font-semibold text-white">AI/ML Workshop</h3>
+                                        <span class="text-xs text-blue-400 font-medium">ACADEMIC</span>
+                                    </div>
+                                    <p class="text-sm text-slate-400 mt-1">Organized by: CSE Department</p>
+                                    <p class="mt-3 text-slate-300">
+                                        Guest lecture on "The Future of Generative AI" by a Google expert.
+                                    </p>
+                                    <p class="text-sm text-slate-400 mt-2">*Date:* Nov 22nd, 11:00 AM</p>
+                                    <div class="mt-4 flex space-x-3">
+                                        <button class="w-full bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700 register-button" data-event-name="AI/ML Workshop">Register Now</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page: Complaints -->
+                <div id="page-complaints" class="page-content hidden">
+                    <h1 class="text-3xl font-bold text-white">Smart Complaint & Service Bot (Slide 7)</h1>
+                    <p class="mt-2 text-slate-400">This page will feature the "Aura" chatbot interface and your ticket history.</p>
+                    <div class="mt-8 bg-card p-8 rounded-lg shadow-lg">
+                        <h2 class="text-2xl font-bold text-white">"Aura" Chatbot</h2>
+                        <p class="mt-2 text-slate-400">Say "Report a leaking tap in Room 201" to get started.</p>
+                        
+                        <!-- Chat message display area -->
+                        <div id="chat-display-area" class="mt-4 h-64 bg-slate-900 rounded-t-lg flex flex-col p-4 space-y-3 overflow-y-auto no-scrollbar">
+                            <!-- Example message -->
+                            <div class="flex justify-start">
+                                <span class="bg-slate-700 text-slate-200 py-2 px-4 rounded-lg rounded-bl-none max-w-xs">
+                                    Hello S. Sharma! How can I help you today? You can report issues related to hostel, mess, academics, or anything else.
+                                </span>
+                            </div>
+                        </div>
+                        <!-- Chat input area -->
+                        <div class="flex">
+                            <input id="chat-input" type="text" placeholder="Type your message to Aura..." class="flex-1 w-full p-4 bg-slate-700 text-white placeholder-slate-400 rounded-bl-lg focus:outline-none focus:ring-2 focus:ring-blue-500 border border-slate-700 focus:border-blue-500">
+                            <button id="chat-send-button" class="bg-blue-600 text-white p-4 rounded-br-lg hover:bg-blue-700 flex items-center justify-center">
+                                <span class="sr-only">Send</span>
+                                <ion-icon name="send-outline" class="h-6 w-6"></ion-icon>
+                            </button>
+                        </div>
+                        
+                        <h2 class="text-2xl font-bold text-white mt-8 pt-8 border-t border-slate-700">Or, File by Category</h2>
+                        <div class="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                            <!-- Hostel -->
+                            <a href="#" class="bg-slate-700 p-6 rounded-lg flex flex-col items-center justify-center hover:bg-blue-600 transition-colors">
+                                <ion-icon name="bed-outline" class="text-4xl text-blue-400"></ion-icon>
+                                <span class="mt-2 text-sm font-medium text-white">Hostel</span>
+                            </a>
+                            <!-- Mess -->
+                            <a href="#" class="bg-slate-700 p-6 rounded-lg flex flex-col items-center justify-center hover:bg-green-600 transition-colors">
+                                <ion-icon name="restaurant-outline" class="text-4xl text-green-400"></ion-icon>
+                                <span class="mt-2 text-sm font-medium text-white">Mess</span>
+                            </a>
+                            <!-- Faculty -->
+                            <a href="#" class="bg-slate-700 p-6 rounded-lg flex flex-col items-center justify-center hover:bg-purple-600 transition-colors">
+                                <ion-icon name="school-outline" class="text-4xl text-purple-400"></ion-icon>
+                                <span class="mt-2 text-sm font-medium text-white">Faculty</span>
+                            </a>
+                            <!-- Ragging -->
+                            <a href="#" class="bg-slate-700 p-6 rounded-lg flex flex-col items-center justify-center hover:bg-red-600 transition-colors">
+                                <ion-icon name="alert-circle-outline" class="text-4xl text-red-400"></ion-icon>
+                                <span class="mt-2 text-sm font-medium text-white">Ragging</span>
+                            </a>
+                            <!-- Others -->
+                            <a href="#" class="bg-slate-700 p-6 rounded-lg flex flex-col items-center justify-center hover:bg-yellow-600 transition-colors">
+                                <ion-icon name="ellipsis-horizontal-outline" class="text-4xl text-yellow-400"></ion-icon>
+                                <span class="mt-2 text-sm font-medium text-white">Others</span>
+                            </a>
+                        </div>
+
+                        <h2 class="text-2xl font-bold text-white mt-8 pt-8 border-t border-slate-700">Your Complaint Tickets</h2>
+                        <div class="mt-4 h-32 bg-slate-700 rounded-lg flex items-center justify-center">
+                            <p class="text-slate-400">Ticket history (Filed, In Progress, Resolved) will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page: Academics -->
+                <div id="page-academics" class="page-content hidden">
+                    <h1 class="text-3xl font-bold text-white">Academics</h1>
+                    <p class="mt-2 text-slate-400">Your performance dashboard, attendance reports, and deadlines.</p>
+                    
+                    <!-- Tab Buttons -->
+                    <div class="mt-6 border-b border-slate-700">
+                        <nav class="-mb-px flex space-x-6" aria-label="Tabs">
+                            <button class="academic-tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-blue-500 text-blue-400" data-tab="attendance">
+                                Attendance Report
+                            </button>
+                            <button class="academic-tab-button whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm border-transparent text-slate-400 hover:text-slate-200 hover:border-slate-400" data-tab="marks">
+                                Semester Marks
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Tab Content: Attendance Report (Default) -->
+                    <div id="tab-attendance" class="academic-tab-content mt-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            
+                            <!-- Attendance Card 1: Data Structures -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg border-l-4 border-red-500">
+                                <h3 class="text-lg font-semibold text-white">Data Structures (CS-301)</h3>
+                                <p class="text-sm text-slate-400">Prof. A. K. Singh</p>
+                                <div class="mt-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-red-400">76%</span>
+                                        <span class="text-sm font-medium text-slate-300">38 / 50 classes</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 rounded-full h-2.5 mt-2">
+                                        <div class="bg-red-500 h-2.5 rounded-full" style="width: 76%"></div>
+                                    </div>
+                                    <p class="mt-3 text-sm font-medium text-red-400">
+                                        *Predictive Alert:* If you miss 2 more classes, your attendance will drop below 75%.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Attendance Card 2: Algorithms -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                                <h3 class="text-lg font-semibold text-white">Algorithms (CS-302)</h3>
+                                <p class="text-sm text-slate-400">Prof. B. Sharma</p>
+                                <div class="mt-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-green-400">92%</span>
+                                        <span class="text-sm font-medium text-slate-300">46 / 50 classes</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 rounded-full h-2.5 mt-2">
+                                        <div class="bg-green-500 h-2.5 rounded-full" style="width: 92%"></div>
+                                    </div>
+                                    <p class="mt-3 text-sm font-medium text-slate-300">
+                                        You are safe. You can miss 11 more classes.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Attendance Card 3: OS -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg border-l-4 border-green-500">
+                                <h3 class="text-lg font-semibold text-white">Operating Systems (CS-303)</h3>
+                                <p class="text-sm text-slate-400">Prof. R. Gupta</p>
+                                <div class="mt-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-green-400">88%</span>
+                                        <span class="text-sm font-medium text-slate-300">44 / 50 classes</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 rounded-full h-2.5 mt-2">
+                                        <div class="bg-green-500 h-2.5 rounded-full" style="width: 88%"></div>
+                                    </div>
+                                    <p class="mt-3 text-sm font-medium text-slate-300">
+                                        You are safe. You can miss 9 more classes.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Attendance Card 4: DBMS -->
+                            <div class="bg-card p-6 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                                <h3 class="text-lg font-semibold text-white">DBMS (CS-304)</h3>
+                                <p class="text-sm text-slate-400">Prof. S. Jain</p>
+                                <div class="mt-4">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-2xl font-bold text-yellow-400">80%</span>
+                                        <span class="text-sm font-medium text-slate-300">40 / 50 classes</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700 rounded-full h-2.5 mt-2">
+                                        <div class="bg-yellow-500 h-2.5 rounded-full" style="width: 80%"></div>
+                                    </div>
+                                    <p class="mt-3 text-sm font-medium text-yellow-400">
+                                        *Warning:* You are on the border. Try not to miss any more classes.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Semester Marks -->
+                    <div id="tab-marks" class="academic-tab-content hidden mt-8">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-2xl font-bold text-white">Semester Performance</h2>
+                            <!-- Semester Selector -->
+                            <div>
+                                <label for="semester-select" class="sr-only">Select Semester</label>
+                                <select id="semester-select" name="semester-select" class="bg-slate-700 border border-slate-600 rounded-md p-2 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                    <option>Semester 4</option>
+                                    <option selected>Semester 3</option>
+                                    <option>Semester 2</option>
+                                    <option>Semester 1</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Marks Table Container -->
+                        <div class="mt-6 bg-card rounded-lg shadow-lg overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full divide-y divide-slate-700">
+                                    <thead class="bg-slate-700">
+                                        <tr>
+                                            <th scope="col" class="py-3.5 px-4 text-left text-sm font-semibold text-white">Subject Code</th>
+                                            <th scope="col" class="py-3.5 px-4 text-left text-sm font-semibold text-white">Subject Name</th>
+                                            <th scope="col" class="py-3.5 px-4 text-left text-sm font-semibold text-white">Internals (30)</th>
+                                            <th scope="col" class="py-3.5 px-4 text-left text-sm font-semibold text-white">End Sem (70)</th>
+                                            <th scope="col" class="py-3.5 px-4 text-left text-sm font-semibold text-white">Total (100)</th>
+                                            <th scope="col" class="py-3.5 px-4 text-left text-sm font-semibold text-white">Grade</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-700">
+                                        <!-- Sample Data for Semester 3 -->
+                                        <tr>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm font-medium text-slate-300">CS-301</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white">Data Structures</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">25</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">58</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white font-medium">83</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-green-400 font-bold">A</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm font-medium text-slate-300">CS-302</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white">Algorithms</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">28</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">65</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white font-medium">93</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-green-400 font-bold">O</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm font-medium text-slate-300">CS-303</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white">Operating Systems</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">22</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">55</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white font-medium">77</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-green-400 font-bold">B</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm font-medium text-slate-300">CS-304</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white">DBMS</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">26</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-slate-300">60</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-white font-medium">86</td>
+                                            <td class="whitespace-nowrap py-4 px-4 text-sm text-green-400 font-bold">A</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- SGPA/CGPA Summary -->
+                        <div class="mt-6 bg-card p-6 rounded-lg shadow-lg max-w-sm ml-auto">
+                            <h3 class="text-lg font-semibold text-white">Performance Summary</h3>
+                            <div class="mt-4 space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-sm font-medium text-slate-300">Semester 3 SGPA:</span>
+                                    <span class="text-sm font-bold text-blue-400 text-lg">8.80</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm font-medium text-slate-300">Overall CGPA:</span>
+                                    <span class="text-sm font-bold text-green-400 text-lg">8.95</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page: Clubs -->
+                <div id="page-clubs" class="page-content hidden">
+                    <h1 class="text-3xl font-bold text-white">Clubs & Collaboration (Slide 6)</h1>
+                    <p class="mt-2 text-slate-400">Manage your clubs and discover new ones.</p>
+                    
+                    <!-- My Clubs Section -->
+                    <div class="mt-8">
+                        <h2 class="text-2xl font-bold text-white">My Clubs</h2>
+                        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <!-- Club Card 1: Coding Ninjas -->
+                            <div class="bg-card rounded-lg shadow-lg p-6 flex items-start space-x-4">
+                                <img src="https://placehold.co/100x100/4F46E5/FFFFFF?text=CN" alt="Coding Ninjas Logo" class="w-16 h-16 rounded-lg object-cover flex-shrink-0" onerror="this.src='https://placehold.co/100x100/4F46E5/FFFFFF?text=CN'">
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-semibold text-white">Coding Ninjas</h3>
+                                    <p class="text-sm text-slate-400">Tech Society</p>
+                                    <div class="mt-3 bg-slate-700 p-3 rounded-lg">
+                                        <p class="text-sm font-medium text-slate-200">Latest Notification:</p>
+                                        <p class="text-sm text-blue-400 mt-1">"Cipher Quest registrations are now open! Prizes worth ₹20,000."</p>
+                                    </div>
+                                    <button class="mt-3 text-sm font-medium text-blue-400 hover:text-blue-300">View Club Page</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Club Card 2: Krythm -->
+                            <div class="bg-card rounded-lg shadow-lg p-6 flex items-start space-x-4">
+                                <img src="https://placehold.co/100x100/EC4899/FFFFFF?text=K" alt="Krythm Logo" class="w-16 h-16 rounded-lg object-cover flex-shrink-0" onerror="this.src='https://placehold.co/100x100/EC4899/FFFFFF?text=K'">
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-semibold text-white">Krythm</h3>
+                                    <p class="text-sm text-slate-400">Music Society</p>
+                                    <div class="mt-3 bg-slate-700 p-3 rounded-lg">
+                                        <p class="text-sm font-medium text-slate-200">Upcoming Event:</p>
+                                        <p class="text-sm text-pink-400 mt-1">"Battle of Bands auditions next Friday, 5 PM at the Main Audi."</p>
+                                    </div>
+                                    <button class="mt-3 text-sm font-medium text-blue-400 hover:text-blue-300">View Club Page</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Discover Clubs Section -->
+                    <div class="mt-12">
+                        <h2 class="text-2xl font-bold text-white">Discover Clubs ("CampusVerse")</h2>
+                        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            
+                            <!-- Discover Card 1: Kreative Eye -->
+                            <div class="bg-card rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://placehold.co/600x300/F59E0B/FFFFFF?text=Kreative+Eye" alt="Kreative Eye" class="w-full h-32 object-cover" onerror="this.src='https://placehold.co/600x300/F59E0B/FFFFFF?text=Kreative+Eye'">
+                                <div class="p-6">
+                                    <h3 class="text-lg font-semibold text-white">Kreative Eye</h3>
+                                    <p class="text-sm text-slate-400 mt-1">Photography & Design Club</p>
+                                    <p class="mt-3 text-sm text-slate-300">
+                                        Capture moments, create art. Join the official photography and design club.
+                                    </p>
+                                    <button class="apply-club-button mt-4 w-full bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700" data-club-name="Kreative Eye">Apply to Join</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Discover Card 2: Kraftovity -->
+                            <div class="bg-card rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://placehold.co/600x300/10B981/FFFFFF?text=Kraftovity" alt="Kraftovity" class="w-full h-32 object-cover" onerror="this.src='https://placehold.co/600x300/10B981/FFFFFF?text=Kraftovity'">
+                                <div class="p-6">
+                                    <h3 class="text-lg font-semibold text-white">Kraftovity</h3>
+                                    <p class="text-sm text-slate-400 mt-1">Art & Craft Society</p>
+                                    <p class="mt-3 text-sm text-slate-300">
+                                        Unleash your creativity with painting, sculpting, and DIY workshops.
+                                    </p>
+                                    <button class="apply-club-button mt-4 w-full bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700" data-club-name="Kraftovity">Apply to Join</button>
+                                </div>
+                            </div>
+
+                            <!-- Discover Card 3: Example Debating -->
+                            <div class="bg-card rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://placehold.co/600x300/8B5CF6/FFFFFF?text=Debate+Club" alt="Debate Club" class="w-full h-32 object-cover" onerror="this.src='https://placehold.co/600x300/8B5CF6/FFFFFF?text=Debate+Club'">
+                                <div class="p-6">
+                                    <h3 class="text-lg font-semibold text-white">The Debate Society</h3>
+                                    <p class="text-sm text-slate-400 mt-1">Literary Society</p>
+                                    <p class="mt-3 text-sm text-slate-300">
+                                        Argue, persuade, and conquer. Join us for debates, MUNs, and more.
+                                    </p>
+                                    <button class="apply-club-button mt-4 w-full bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700" data-club-name="The Debate Society">Apply to Join</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page: Marketplace -->
+                <div id="page-marketplace" class="page-content hidden">
+                    <!-- Header with Post Ad Button -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h1 class="text-3xl font-bold text-white">Student Marketplace</h1>
+                            <p class="mt-2 text-slate-400">Buy, sell, or exchange items with other students.</p>
+                        </div>
+                        <button id="post-ad-button" class="w-full md:w-auto bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 flex-shrink-0">
+                            <ion-icon name="add-outline" class="text-lg"></ion-icon>
+                            <span>Post New Ad</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Filters -->
+                     <div class="mt-6 flex flex-wrap gap-3">
+                        <button class="marketplace-filter-button filter-active py-2 px-4 rounded-full text-sm font-medium transition-colors" data-filter="all">All Items</button>
+                        <button class="marketplace-filter-button bg-slate-700 text-slate-200 hover:bg-slate-600 py-2 px-4 rounded-full text-sm font-medium transition-colors" data-filter="books">Books</button>
+                        <button class="marketplace-filter-button bg-slate-700 text-slate-200 hover:bg-slate-600 py-2 px-4 rounded-full text-sm font-medium transition-colors" data-filter="electronics">Electronics</button>
+                        <button class="marketplace-filter-button bg-slate-700 text-slate-200 hover:bg-slate-600 py-2 px-4 rounded-full text-sm font-medium transition-colors" data-filter="hostel">Hostel Essentials</button>
+                        <button class="marketplace-filter-button bg-slate-700 text-slate-200 hover:bg-slate-600 py-2 px-4 rounded-full text-sm font-medium transition-colors" data-filter="other">Other</button>
+                    </div>
+
+                    <!-- Marketplace Grid -->
+                    <div id="marketplace-grid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        <!-- Items will be dynamically added here -->
+                    </div>
+
+                    <!-- No Items Message -->
+                    <div id="no-items-message" class="hidden mt-8 text-center text-slate-400">
+                        No items found for the selected filter.
+                    </div>
+                </div>
+
+                 <!-- [NEW] Page: Post New Ad Form -->
+                 <div id="page-post-ad" class="page-content hidden">
+                    <!-- Back Button -->
+                    <button class="nav-item bg-slate-700 hover:bg-blue-600 inline-flex items-center mb-6" data-page="marketplace">
+                        <ion-icon name="arrow-back-outline" class="mr-2"></ion-icon>
+                        Back to Marketplace
+                    </button>
+
+                    <h1 class="text-3xl font-bold text-white">Post a New Ad</h1>
+                    <p class="mt-2 text-slate-400">Fill in the details for the item you want to sell.</p>
+
+                    <div id="post-ad-form-container" class="mt-8 bg-card p-6 sm:p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                        <form id="post-ad-form">
+                            <div class="space-y-6">
+                                <!-- Item Name -->
+                                <div>
+                                    <label for="ad-item-name" class="block text-sm font-medium text-slate-300">Item Name</label>
+                                    <input type="text" id="ad-item-name" name="ad-item-name" required placeholder="e.g., Data Structures Book (Cormen)" class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Category -->
+                                <div>
+                                    <label for="ad-category" class="block text-sm font-medium text-slate-300">Category</label>
+                                    <select id="ad-category" name="ad-category" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="books">Books</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="hostel">Hostel Essentials</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <!-- Price -->
+                                <div>
+                                    <label for="ad-price" class="block text-sm font-medium text-slate-300">Price (₹)</label>
+                                    <input type="number" id="ad-price" name="ad-price" required placeholder="e.g., 500" min="0" class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Description -->
+                                <div>
+                                    <label for="ad-description" class="block text-sm font-medium text-slate-300">Description</label>
+                                    <textarea id="ad-description" name="ad-description" rows="3" required placeholder="e.g., Used, excellent condition. No markings." class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                </div>
+                                <!-- Contact Info -->
+                                <div>
+                                    <label for="ad-contact" class="block text-sm font-medium text-slate-300">Contact Info (Email or Phone)</label>
+                                    <input type="text" id="ad-contact" name="ad-contact" required placeholder="Your email or phone number" class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Submit Button -->
+                                <div>
+                                    <button type="submit" id="submit-ad" class="w-full mt-4 bg-blue-600 text-white text-base font-medium py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Post Ad
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                     <!-- Ad Success Message -->
+                     <div id="post-ad-success" class="hidden mt-8 bg-card p-8 rounded-lg shadow-lg max-w-2xl mx-auto text-center">
+                        <ion-icon name="checkmark-circle-outline" class="text-6xl text-green-400"></ion-icon>
+                        <h2 class="text-2xl font-bold text-white mt-4">Ad Posted Successfully!</h2>
+                        <p class="text-slate-300 mt-2">Your item is now listed in the marketplace.</p>
+                        <button class="nav-item bg-blue-600 hover:bg-blue-700 mt-6 inline-flex" data-page="marketplace">
+                            Back to Marketplace
+                        </button>
+                    </div>
+                 </div>
+
+
+                <!-- Page: Feedback -->
+                <div id="page-feedback" class="page-content hidden">
+                    <h1 class="text-3xl font-bold text-white">Feedback "Pulse"</h1>
+                    <p class="mt-2 text-slate-400">Share your thoughts, suggestions, and vote on polls.</p>
+                    
+                    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        
+                        <!-- Left Column: Suggestion Box -->
+                        <div id="feedback-form-container" class="bg-card p-6 sm:p-8 rounded-lg shadow-lg">
+                            <h2 class="text-2xl font-bold text-white">Suggestion Box</h2>
+                            <p class="mt-2 text-slate-400">Have an idea to improve the campus? Let us know!</p>
+                            <form id="feedback-form" class="mt-6">
+                                <div class="space-y-6">
+                                    <div>
+                                        <label for="feedback-category" class="block text-sm font-medium text-slate-300">Category</label>
+                                        <select id="feedback-category" name="feedback-category" class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                            <option>General</option>
+                                            <option>Academics</option>
+                                            <option>Hostel</option>
+                                            <option>Mess</option>
+                                            <option>Infrastructure</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="feedback-suggestion" class="block text-sm font-medium text-slate-300">Your Suggestion</label>
+                                        <textarea id="feedback-suggestion" name="feedback-suggestion" rows="5" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="I suggest..."></textarea>
+                                    </div>
+                                    <div>
+                                        <button type="submit" id="submit-feedback" class="w-full mt-4 bg-blue-600 text-white text-base font-medium py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+                                            Submit Suggestion
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Success Message for Feedback -->
+                        <div id="feedback-success" class="hidden bg-card p-8 rounded-lg shadow-lg text-center lg:col-span-1 items-center justify-center flex-col">
+                            <ion-icon name="checkmark-circle-outline" class="text-6xl text-green-400"></ion-icon>
+                            <h2 class="text-2xl font-bold text-white mt-4">Thank You!</h2>
+                            <p class="text-slate-300 mt-2">Your feedback has been submitted successfully.</p>
+                            <button class="nav-item bg-blue-600 hover:bg-blue-700 mt-6 inline-flex" data-page="dashboard">
+                                Back to Dashboard
+                            </button>
+                        </div>
+
+                        <!-- Right Column: Quick Poll -->
+                        <div id="feedback-poll-container" class="bg-card p-6 sm:p-8 rounded-lg shadow-lg">
+                            <h2 class="text-2xl font-bold text-white">Quick Poll</h2>
+                            <p class="mt-2 text-slate-400">How satisfied are you with the current mess food quality?</p>
+                            
+                            <div class="mt-6 flex justify-around items-center" id="emoji-poll">
+                                <button data-emoji="very-sad" class="emoji-poll-button text-5xl grayscale opacity-50 hover:opacity-100 hover:grayscale-0 transform hover:scale-110 transition-all duration-200">😞</button>
+                                <button data-emoji="sad" class="emoji-poll-button text-5xl grayscale opacity-50 hover:opacity-100 hover:grayscale-0 transform hover:scale-110 transition-all duration-200">😕</button>
+                                <button data-emoji="neutral" class="emoji-poll-button text-5xl grayscale opacity-50 hover:opacity-100 hover:grayscale-0 transform hover:scale-110 transition-all duration-200">😐</button>
+                                <button data-emoji="happy" class="emoji-poll-button text-5xl grayscale opacity-50 hover:opacity-100 hover:grayscale-0 transform hover:scale-110 transition-all duration-200">🙂</button>
+                                <button data-emoji="very-happy" class="emoji-poll-button text-5xl grayscale opacity-50 hover:opacity-100 hover:grayscale-0 transform hover:scale-110 transition-all duration-200">😄</button>
+                            </div>
+                        </div>
+
+                         <!-- Success Message for Poll -->
+                        <div id="poll-success" class="hidden bg-card p-8 rounded-lg shadow-lg text-center lg:col-span-1 items-center justify-center flex-col">
+                             <ion-icon name="checkmark-done-outline" class="text-6xl text-green-400"></ion-icon>
+                             <h2 class="text-2xl font-bold text-white mt-4">Vote Recorded!</h2>
+                             <p class="text-slate-300 mt-2">Thanks for sharing your opinion.</p>
+                             <button class="nav-item bg-blue-600 hover:bg-blue-700 mt-6 inline-flex" data-page="dashboard">
+                                 Back to Dashboard
+                             </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Page: Profile -->
+                <div id="page-profile" class="page-content hidden">
+                    <h1 class="text-3xl font-bold text-white">Your Profile</h1>
+                    <p class="mt-2 text-slate-400">Manage your account details and preferences.</p>
+                    
+                    <div class="mt-8 bg-card p-6 sm:p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                        <div class="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left space-y-6 sm:space-y-0 sm:space-x-8">
+                            <img class="h-24 w-24 sm:h-32 sm:w-32 rounded-full object-cover ring-4 ring-blue-500 flex-shrink-0" src="https://placehold.co/100x100/3B82F6/FFFFFF?text=S" alt="User Avatar" onerror="this.src='https://placehold.co/100x100/3B82F6/FFFFFF?text=S'">
+                            <div class="flex-1">
+                                <h2 class="text-2xl sm:text-3xl font-bold text-white">S. Sharma</h2>
+                                <p class="text-lg text-blue-400">B.Tech (CSE) - 3rd Year</p>
+                                <p class="mt-2 text-slate-300">s.sharma@colledge.edu</p>
+                                <p class="text-slate-400">Roll No: 22051234</p>
+                                <button class="mt-4 bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700">Edit Profile</button>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-slate-700 space-y-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">About Me</h3>
+                                <p class="mt-2 text-slate-300">Student at CollEdge University, passionate about machine learning, web development, and participating in hackathons. Member of the 'Coding Ninjas' tech society.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-white">Hostel Details</h3>
+                                <p class="text-slate-300">Block: B, Room: 201</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page: Event Registration -->
+                <div id="page-register" class="page-content hidden">
+                    <!-- Back Button -->
+                    <button class="nav-item bg-slate-700 hover:bg-blue-600 inline-flex items-center" data-page="events">
+                        <ion-icon name="arrow-back-outline" class="mr-2"></ion-icon>
+                        Back to Events
+                    </button>
+
+                    <h1 class="text-3xl font-bold text-white mt-6">Register for Event</h1>
+                    <h2 id="register-event-title" class="text-2xl font-semibold text-blue-400 mt-1"></h2>
+
+                    <!-- Form Container -->
+                    <div id="registration-form-container" class="mt-8 bg-card p-6 sm:p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                        <form id="registration-form">
+                            <div class="space-y-6">
+                                <!-- Roll Number -->
+                                <div>
+                                    <label for="reg-roll" class="block text-sm font-medium text-slate-300">Roll Number</label>
+                                    <input type="text" id="reg-roll" name="reg-roll" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Name -->
+                                <div>
+                                    <label for="reg-name" class="block text-sm font-medium text-slate-300">Full Name</label>
+                                    <input type="text" id="reg-name" name="reg-name" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Email -->
+                                <div>
+                                    <label for="reg-email" class="block text-sm font-medium text-slate-300">Email Address</label>
+                                    <input type="email" id="reg-email" name="reg-email" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Submit Button -->
+                                <div>
+                                    <button type="submit" id="submit-registration" class="w-full mt-4 bg-blue-600 text-white text-base font-medium py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Submit Registration
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div id="registration-success" class="hidden mt-8 bg-card p-8 rounded-lg shadow-lg max-w-2xl mx-auto text-center">
+                        <ion-icon name="checkmark-circle-outline" class="text-6xl text-green-400"></ion-icon>
+                        <h2 class="text-2xl font-bold text-white mt-4">Registration Successful!</h2>
+                        <p class="text-slate-300 mt-2">A confirmation has been sent to your email.</p>
+                        <button class="nav-item bg-blue-600 hover:bg-blue-700 mt-6 inline-flex" data-page="events">
+                            Back to Events
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Page: Club Application -->
+                <div id="page-club-application" class="page-content hidden">
+                    <!-- Back Button -->
+                    <button class="nav-item bg-slate-700 hover:bg-blue-600 inline-flex items-center" data-page="clubs">
+                        <ion-icon name="arrow-back-outline" class="mr-2"></ion-icon>
+                        Back to Clubs
+                    </button>
+
+                    <h1 class="text-3xl font-bold text-white mt-6">Apply to Join Club</h1>
+                    <h2 id="apply-club-title" class="text-2xl font-semibold text-blue-400 mt-1"></h2>
+
+                    <!-- Form Container -->
+                    <div id="club-application-form-container" class="mt-8 bg-card p-6 sm:p-8 rounded-lg shadow-lg max-w-2xl mx-auto">
+                        <form id="club-application-form">
+                            <div class="space-y-6">
+                                <!-- Roll Number -->
+                                <div>
+                                    <label for="club-roll" class="block text-sm font-medium text-slate-300">Roll Number</label>
+                                    <input type="text" id="club-roll" name="club-roll" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Name -->
+                                <div>
+                                    <label for="club-name" class="block text-sm font-medium text-slate-300">Full Name</label>
+                                    <input type="text" id="club-name" name="club-name" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Email -->
+                                <div>
+                                    <label for="club-email" class="block text-sm font-medium text-slate-300">Email Address</label>
+                                    <input type="email" id="club-email" name="club-email" required class="mt-1 block w-full bg-slate-700 border border-slate-600 rounded-md p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <!-- Submit Button -->
+                                <div>
+                                    <button type="submit" id="submit-club-application" class="w-full mt-4 bg-blue-600 text-white text-base font-medium py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Submit Application
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div id="club-application-success" class="hidden mt-8 bg-card p-8 rounded-lg shadow-lg max-w-2xl mx-auto text-center">
+                        <ion-icon name="checkmark-circle-outline" class="text-6xl text-green-400"></ion-icon>
+                        <h2 class="text-2xl font-bold text-white mt-4">Application Submitted!</h2>
+                        <p class="text-slate-300 mt-2">The club coordinators will review your application.</p>
+                        <button class="nav-item bg-blue-600 hover:bg-blue-700 mt-6 inline-flex" data-page="clubs">
+                            Back to Clubs
+                        </button>
+                    </div>
+                </div>
+                
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('#sidebar .nav-item'); 
+            const pageContents = document.querySelectorAll('.page-content');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const quickActionButtons = document.querySelectorAll('.page-content button[data-page], .page-content a[data-page]'); // Include back buttons etc.
+            const sidebarProfileButton = document.getElementById('sidebar-profile-button');
+            const mobileProfileButton = document.getElementById('mobile-profile-button');
+
+            // --- Registration Page Elements ---
+            const registerButtons = document.querySelectorAll('.register-button');
+            const pageRegister = document.getElementById('page-register');
+            const registerEventTitle = document.getElementById('register-event-title');
+            const registrationFormContainer = document.getElementById('registration-form-container');
+            const registrationForm = document.getElementById('registration-form');
+            const registrationSuccess = document.getElementById('registration-success');
+
+            // --- Chatbot Elements ---
+            const chatInput = document.getElementById('chat-input');
+            const sendButton = document.getElementById('chat-send-button');
+            const chatDisplay = document.getElementById('chat-display-area');
+
+            // --- Feedback Elements ---
+            const feedbackFormContainer = document.getElementById('feedback-form-container');
+            const feedbackForm = document.getElementById('feedback-form');
+            const feedbackSuccess = document.getElementById('feedback-success');
+            const feedbackPollContainer = document.getElementById('feedback-poll-container');
+            const emojiPollButtons = document.querySelectorAll('.emoji-poll-button');
+            const pollSuccess = document.getElementById('poll-success');
+
+            // --- Academics Tab Elements ---
+            const academicTabButtons = document.querySelectorAll('.academic-tab-button');
+            const academicTabContents = document.querySelectorAll('.academic-tab-content');
+
+            // --- Club Application Elements ---
+            const applyClubButtons = document.querySelectorAll('.apply-club-button');
+            const pageClubApplication = document.getElementById('page-club-application');
+            const applyClubTitle = document.getElementById('apply-club-title');
+            const clubApplicationFormContainer = document.getElementById('club-application-form-container');
+            const clubApplicationForm = document.getElementById('club-application-form');
+            const clubApplicationSuccess = document.getElementById('club-application-success');
+
+            // --- [NEW] Marketplace Elements ---
+            const marketplaceGrid = document.getElementById('marketplace-grid');
+            const noItemsMessage = document.getElementById('no-items-message');
+            const marketplaceFilterButtons = document.querySelectorAll('.marketplace-filter-button');
+            const postAdButton = document.getElementById('post-ad-button');
+            const pagePostAd = document.getElementById('page-post-ad');
+            const postAdFormContainer = document.getElementById('post-ad-form-container');
+            const postAdForm = document.getElementById('post-ad-form');
+            const postAdSuccess = document.getElementById('post-ad-success');
+
+            // --- [NEW] Sample Marketplace Data ---
+            let marketplaceItems = [
+                { id: 1, name: "Data Structures & Algo (Cormen)", category: "books", price: 500, description: "Used, excellent condition.", contact: "seller1@example.com", image: "https://placehold.co/600x400/334155/E2E8F0?text=DSA+Book" },
+                { id: 2, name: "Engineering Maths Vol 1", category: "books", price: 350, description: "Like new, hardly used.", contact: "seller2@example.com", image: "https://placehold.co/600x400/334155/E2E8F0?text=Maths+Book" },
+                { id: 3, name: "Let Us C (Yashavant Kanetkar)", category: "books", price: 200, description: "Slightly worn cover.", contact: "seller3@example.com", image: "https://placehold.co/600x400/334155/E2E8F0?text=C+Book" },
+                { id: 4, name: "Casio FX-991ES Plus Calculator", category: "electronics", price: 800, description: "Brand new, with cover.", contact: "seller4@example.com", image: "https://placehold.co/600x400/334155/E2E8F0?text=Calculator" },
+                { id: 5, name: "Electric Kettle (1.5L)", category: "hostel", price: 300, description: "2-year old, good condition.", contact: "seller5@example.com", image: "https://placehold.co/600x400/334155/E2E8F0?text=Kettle" }
+            ];
+
+            // --- [NEW] Function to render marketplace items ---
+            function renderMarketplaceItems(filter = 'all') {
+                marketplaceGrid.innerHTML = ''; // Clear existing items
+                const filteredItems = filter === 'all' 
+                    ? marketplaceItems 
+                    : marketplaceItems.filter(item => item.category === filter);
+
+                if (filteredItems.length === 0) {
+                    noItemsMessage.classList.remove('hidden');
+                } else {
+                    noItemsMessage.classList.add('hidden');
+                    filteredItems.forEach(item => {
+                        const card = document.createElement('div');
+                        card.className = 'bg-card rounded-lg shadow-lg overflow-hidden';
+                        card.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-40 object-cover" onerror="this.src='https://placehold.co/600x400/334155/E2E8F0?text=Item'">
+                            <div class="p-5">
+                                <h3 class="text-lg font-semibold text-white truncate">${item.name}</h3>
+                                <p class="text-2xl font-bold text-blue-400 mt-2">₹${item.price}</p>
+                                <p class="text-sm text-slate-400 mt-1 truncate">${item.description}</p>
+                                <button class="mt-4 w-full bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded-lg hover:bg-blue-700 contact-seller-button" data-contact="${item.contact}">Contact Seller</button>
+                            </div>
+                        `;
+                        marketplaceGrid.appendChild(card);
+                    });
+
+                    // Add event listeners to the new contact buttons
+                    document.querySelectorAll('.contact-seller-button').forEach(button => {
+                         button.addEventListener('click', () => {
+                             const contactInfo = button.dataset.contact;
+                             alert(`Contact the seller at: ${contactInfo}`); // Using alert for simplicity here
+                         });
+                    });
+                }
+            }
+
+
+            // --- Page Navigation Logic ---
+            function showPage(pageId) {
+                // Hide all pages
+                pageContents.forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show the target page
+                const targetPage = document.getElementById(`page-${pageId}`); 
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                     // Special action for marketplace: render items when shown
+                     if (pageId === 'marketplace') {
+                        renderMarketplaceItems(); // Render with default 'all' filter
+                        // Reset filters visually
+                        marketplaceFilterButtons.forEach(btn => {
+                             if(btn.dataset.filter === 'all'){
+                                btn.classList.add('filter-active');
+                                btn.classList.remove('bg-slate-700', 'text-slate-200', 'hover:bg-slate-600');
+                             } else {
+                                btn.classList.remove('filter-active');
+                                btn.classList.add('bg-slate-700', 'text-slate-200', 'hover:bg-slate-600');
+                             }
+                        });
+                    }
+                } else {
+                     console.error(`Page element not found: page-${pageId}`);
+                }
+
+                // Update active nav link
+                navLinks.forEach(link => {
+                    if (link.dataset.page === pageId) {
+                        link.classList.add('nav-active');
+                    } else {
+                        link.classList.remove('nav-active');
+                    }
+                });
+
+                // If profile page, deselect all sidebar nav links
+                if (pageId === 'profile') {
+                    navLinks.forEach(link => {
+                        link.classList.remove('nav-active');
+                    });
+                }
+
+                // Reset registration form if navigating away
+                if (pageId !== 'register' && registrationForm) {
+                    registrationFormContainer.classList.remove('hidden');
+                    registrationSuccess.classList.add('hidden');
+                    registrationForm.reset();
+                }
+
+                // Reset club application form if navigating away
+                if (pageId !== 'club-application' && clubApplicationForm) {
+                    clubApplicationFormContainer.classList.remove('hidden');
+                    clubApplicationSuccess.classList.add('hidden');
+                    clubApplicationForm.reset();
+                }
+
+                 // [NEW] Reset Post Ad form if navigating away
+                 if (pageId !== 'post-ad' && postAdForm) {
+                    postAdFormContainer.classList.remove('hidden');
+                    postAdSuccess.classList.add('hidden');
+                    postAdForm.reset();
+                }
+
+                // Reset Feedback page state if navigating away
+                if (pageId !== 'feedback') {
+                    // Reset suggestion form
+                    if (feedbackFormContainer) feedbackFormContainer.classList.remove('hidden', 'lg:col-span-2');
+                    if (feedbackSuccess) feedbackSuccess.classList.add('hidden');
+                    if (feedbackSuccess) feedbackSuccess.classList.remove('flex', 'lg:col-span-2'); 
+                    if (feedbackForm) feedbackForm.reset();
+
+                    // Reset poll
+                    if (feedbackPollContainer) feedbackPollContainer.classList.remove('hidden', 'lg:col-span-2');
+                    if (pollSuccess) pollSuccess.classList.add('hidden');
+                    if (pollSuccess) pollSuccess.classList.remove('flex', 'lg:col-span-2');
+                    emojiPollButtons.forEach(btn => {
+                        btn.classList.add('opacity-50', 'grayscale');
+                        btn.classList.remove('opacity-100', 'scale-110', 'grayscale-0');
+                        btn.disabled = false; // Re-enable buttons
+                    });
+                }
+
+
+                // Reset academics tabs if navigating away
+                if (pageId !== 'academics') {
+                    academicTabButtons.forEach(btn => {
+                        if (btn.dataset.tab === 'attendance') {
+                            btn.classList.add('border-blue-500', 'text-blue-400');
+                            btn.classList.remove('border-transparent', 'text-slate-400', 'hover:text-slate-200', 'hover:border-slate-400');
+                        } else {
+                            btn.classList.remove('border-blue-500', 'text-blue-400');
+                            btn.classList.add('border-transparent', 'text-slate-400', 'hover:text-slate-200', 'hover:border-slate-400');
+                        }
+                    });
+                    academicTabContents.forEach(content => {
+                        if (content.id === 'tab-attendance') {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                }
+
+                // Close mobile sidebar on navigation
+                if (window.innerWidth < 768) {
+                    sidebar.classList.add('-translate-x-full');
+                    overlay.classList.add('hidden');
+                }
+
+                // Scroll to top of main content
+                document.querySelector('main').scrollTop = 0;
+            }
+
+            // --- Show Registration Page Logic ---
+            function showRegisterPage(eventName) {
+                // Hide all pages
+                pageContents.forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show the register page
+                pageRegister.classList.remove('hidden');
+                
+                // Set event title
+                registerEventTitle.textContent = eventName;
+
+                // Reset form state
+                registrationFormContainer.classList.remove('hidden');
+                registrationSuccess.classList.add('hidden');
+                registrationForm.reset();
+
+                // Deactivate all nav links
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-active');
+                });
+
+                // Scroll to top
+                document.querySelector('main').scrollTop = 0;
+            }
+
+            // --- Show Club Application Page Logic ---
+            function showClubApplicationPage(clubName) {
+                 // Hide all pages
+                 pageContents.forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show the club application page
+                pageClubApplication.classList.remove('hidden');
+                
+                // Set club title
+                applyClubTitle.textContent = clubName;
+
+                // Reset form state
+                clubApplicationFormContainer.classList.remove('hidden');
+                clubApplicationSuccess.classList.add('hidden');
+                clubApplicationForm.reset();
+
+                // Deactivate all nav links
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-active');
+                });
+
+                 // Scroll to top
+                 document.querySelector('main').scrollTop = 0;
+            }
+
+             // --- [NEW] Show Post Ad Page Logic ---
+             function showPostAdPage() {
+                 // Hide all pages
+                 pageContents.forEach(page => {
+                    page.classList.add('hidden');
+                });
+                
+                // Show the Post Ad page
+                pagePostAd.classList.remove('hidden');
+                
+                // Reset form state
+                postAdFormContainer.classList.remove('hidden');
+                postAdSuccess.classList.add('hidden');
+                postAdForm.reset();
+
+                // Deactivate all nav links (optional, but consistent)
+                navLinks.forEach(link => {
+                    link.classList.remove('nav-active');
+                });
+
+                 // Scroll to top
+                 document.querySelector('main').scrollTop = 0;
+            }
+
+            // --- Add Event Listeners ---
+
+            // Nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.dataset.page;
+                    showPage(pageId);
+                });
+            });
+
+            // Quick action buttons & Back buttons
+            quickActionButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = button.dataset.page;
+                    showPage(pageId);
+                });
+            });
+
+            // Profile buttons
+            sidebarProfileButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = sidebarProfileButton.dataset.page;
+                showPage(pageId);
+            });
+
+            mobileProfileButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = mobileProfileButton.dataset.page;
+                showPage(pageId);
+            });
+
+            // Mobile Sidebar Toggle
+            mobileMenuButton.addEventListener('click', () => {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            });
+
+            overlay.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            });
+
+            // --- Chatbot Logic ---
+            function sendChatMessage() {
+                const messageText = chatInput.value.trim();
+                
+                if (messageText === '') {
+                    return; // Don't send empty messages
+                }
+
+                // Create the user's message bubble
+                const messageBubble = document.createElement('div');
+                messageBubble.className = 'flex justify-end';
+                
+                const messageSpan = document.createElement('span');
+                messageSpan.className = 'bg-blue-600 text-white py-2 px-4 rounded-lg rounded-br-none max-w-xs';
+                messageSpan.textContent = messageText;
+                
+                messageBubble.appendChild(messageSpan);
+                if(chatDisplay) chatDisplay.appendChild(messageBubble);
+
+                // Clear the input
+                chatInput.value = '';
+
+                // Scroll to the bottom of the chat
+                if(chatDisplay) chatDisplay.scrollTop = chatDisplay.scrollHeight;
+            }
+
+            if(sendButton) sendButton.addEventListener('click', sendChatMessage);
+            if(chatInput) chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    sendChatMessage();
+                }
+            });
+
+            // --- Registration Form Logic ---
+            registerButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const eventName = button.dataset.eventName;
+                    showRegisterPage(eventName);
+                });
+            });
+
+            if(registrationForm) registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, you'd send data to a server here.
+                registrationFormContainer.classList.add('hidden');
+                registrationSuccess.classList.remove('hidden');
+            });
+
+            // --- Feedback Form Logic ---
+            if(feedbackForm) feedbackForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, you'd send data to a server.
+                feedbackFormContainer.classList.add('hidden');
+                feedbackSuccess.classList.remove('hidden');
+                feedbackSuccess.classList.add('flex'); // Make it display nicely
+                
+                // Make success message take full width if poll is also hidden
+                if (feedbackPollContainer.classList.contains('hidden')) {
+                    feedbackSuccess.classList.add('lg:col-span-2');
+                }
+            });
+
+            // --- Emoji Poll Logic ---
+            emojiPollButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Remove highlight from all buttons and set default opacity/grayscale
+                    emojiPollButtons.forEach(btn => {
+                        btn.classList.add('opacity-50', 'grayscale');
+                        btn.classList.remove('opacity-100', 'scale-110', 'grayscale-0');
+                        btn.disabled = true; // Disable all buttons after voting
+                    });
+                    
+                    // Highlight the clicked one
+                    button.classList.remove('opacity-50', 'grayscale');
+                    button.classList.add('opacity-100', 'scale-110', 'grayscale-0');
+
+                    // Hide poll and show success message
+                    feedbackPollContainer.classList.add('hidden');
+                    pollSuccess.classList.remove('hidden');
+                    pollSuccess.classList.add('flex'); // Make it display nicely
+                    
+                    // If suggestion form is also hidden, make poll success take full width
+                    if (feedbackFormContainer.classList.contains('hidden')) {
+                        pollSuccess.classList.add('lg:col-span-2');
+                    }
+                });
+            });
+
+            // --- Academics Tab Logic ---
+            academicTabButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tabId = button.dataset.tab;
+
+                    // Update button styles
+                    academicTabButtons.forEach(btn => {
+                        btn.classList.remove('border-blue-500', 'text-blue-400');
+                        btn.classList.add('border-transparent', 'text-slate-400', 'hover:text-slate-200', 'hover:border-slate-400');
+                    });
+                    button.classList.add('border-blue-500', 'text-blue-400');
+                    button.classList.remove('border-transparent', 'text-slate-400', 'hover:text-slate-200', 'hover:border-slate-400');
+
+                    // Show/hide content
+                    academicTabContents.forEach(content => {
+                        if (content.id === 'tab-' + tabId) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // --- Club Application Logic ---
+            applyClubButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const clubName = button.dataset.clubName;
+                    showClubApplicationPage(clubName);
+                });
+            });
+
+            if (clubApplicationForm) clubApplicationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, send data to server
+                clubApplicationFormContainer.classList.add('hidden');
+                clubApplicationSuccess.classList.remove('hidden');
+            });
+
+             // --- [NEW] Marketplace Logic ---
+             marketplaceFilterButtons.forEach(button => {
+                 button.addEventListener('click', () => {
+                     const filter = button.dataset.filter;
+                     
+                     // Update active button style
+                     marketplaceFilterButtons.forEach(btn => {
+                         btn.classList.remove('filter-active');
+                         btn.classList.add('bg-slate-700', 'text-slate-200', 'hover:bg-slate-600');
+                     });
+                     button.classList.add('filter-active');
+                     button.classList.remove('bg-slate-700', 'text-slate-200', 'hover:bg-slate-600');
+                     
+                     // Re-render items with the selected filter
+                     renderMarketplaceItems(filter);
+                 });
+             });
+
+            if (postAdButton) {
+                postAdButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPostAdPage();
+                });
+            }
+
+            if (postAdForm) {
+                postAdForm.addEventListener('submit', (e) => {
+                     e.preventDefault();
+                     // Get form data
+                     const newItem = {
+                         id: marketplaceItems.length + 1, // Simple ID generation
+                         name: document.getElementById('ad-item-name').value,
+                         category: document.getElementById('ad-category').value,
+                         price: parseInt(document.getElementById('ad-price').value, 10),
+                         description: document.getElementById('ad-description').value,
+                         contact: document.getElementById('ad-contact').value,
+                         image: `https://placehold.co/600x400/334155/E2E8F0?text=${encodeURIComponent(document.getElementById('ad-item-name').value.substring(0,10))}` // Placeholder image
+                     };
+
+                     // Add to the local data (in a real app, send to server)
+                     marketplaceItems.push(newItem);
+                     console.log("New Ad Submitted:", newItem);
+
+                     // Show success message
+                     postAdFormContainer.classList.add('hidden');
+                     postAdSuccess.classList.remove('hidden');
+                });
+            }
+
+
+            // --- Initial Setup ---
+            
+            // Set default page
+            showPage('dashboard');
+
+             // Initial render for marketplace (if it happens to be the default page)
+             if(document.getElementById('page-marketplace') && !document.getElementById('page-marketplace').classList.contains('hidden')) {
+                 renderMarketplaceItems();
+             }
+
+            // Minor layout fix for sidebar content
+            if (!sidebar.classList.contains('flex')) {
+                sidebar.classList.add('flex');
+            }
+        });
+    </script>
+</body>
+</html>
+
